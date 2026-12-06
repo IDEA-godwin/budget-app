@@ -1,6 +1,7 @@
 
 <script lang="ts">
 import { onMount } from 'svelte';
+import { loadTransactions, saveTransactions } from '../../lib/storage.js';
 import SummaryCards from '../../lib/components/dashboard/SummaryCards.svelte';
 import BudgetProgress from '../../lib/components/dashboard/BudgetProgress.svelte';
 import BudgetHealth from '../../lib/components/dashboard/BudgetHealth.svelte';
@@ -23,6 +24,7 @@ import AddTransactionForm from '../../lib/components/dashboard/AddTransactionFor
   let mobileMenu = $state(false);
 
  let transactions = $state<{
+   id?: number;
   name: string;
   category: string;
   amount: number;
@@ -36,12 +38,12 @@ import AddTransactionForm from '../../lib/components/dashboard/AddTransactionFor
 ]);
 
 onMount(() => {
-  const savedTransactions = localStorage.getItem('pennywise-transactions');
-  const savedBudget = localStorage.getItem('pennywise-monthly-budget');
+  transactions = loadTransactions().map((transaction) => ({
+    ...transaction,
+    name: transaction.description
+  }));
 
-  if (savedTransactions) {
-    transactions = JSON.parse(savedTransactions);
-  }
+  const savedBudget = localStorage.getItem('pennywise-monthly-budget');
 
   if (savedBudget) {
     monthlyBudget = Number(savedBudget);
@@ -168,8 +170,6 @@ let transactionFilter = $state('All');
     'Reports',
     'Settings'
   ];
-
- 
 function addTransaction(event: SubmitEvent) {
   event.preventDefault();
 
@@ -179,23 +179,27 @@ function addTransaction(event: SubmitEvent) {
 
   const amount = Number(newAmount);
 
-  const signedAmount = newType === 'Income'
-    ? amount
-    : -amount;
+  const signedAmount = newType === 'Income' ? amount : -amount;
 
   const newTransaction = {
+    id: Date.now(),
     name: newName.trim(),
     category: newCategory,
     amount: signedAmount,
-    date: new Date().toLocaleDateString(),
+    date: new Date().toISOString().slice(0, 10),
     time: new Date().toLocaleTimeString()
   };
 
   transactions = [newTransaction, ...transactions];
 
-  localStorage.setItem(
-    'pennywise-transactions',
-    JSON.stringify(transactions)
+  saveTransactions(
+    transactions.map((transaction) => ({
+     id: transaction.id ?? Date.now(),
+      date: transaction.date || new Date().toISOString().slice(0, 10),
+      description: transaction.name,
+      category: transaction.category,
+      amount: transaction.amount
+    }))
   );
 
   newName = '';
@@ -208,12 +212,16 @@ function addTransaction(event: SubmitEvent) {
 function deleteTransaction(index: number) {
   transactions = transactions.filter((_, i) => i !== index);
 
-  localStorage.setItem(
-    'pennywise-transactions',
-    JSON.stringify(transactions)
+  saveTransactions(
+    transactions.map((transaction) => ({
+     id: transaction.id ?? Date.now(),
+      date: transaction.date || new Date().toISOString().slice(0, 10),
+      description: transaction.name,
+      category: transaction.category,
+      amount: transaction.amount
+    }))
   );
 }
-
 </script>
 
 <div class="app">

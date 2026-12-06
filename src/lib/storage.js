@@ -1,4 +1,12 @@
 // @ts-nocheck
+/**
+ * @typedef {Object} Transaction
+ * @property {number} id
+ * @property {string} date
+ * @property {string} description
+ * @property {string} category
+ * @property {number} amount
+ */
 import { browser } from '$app/environment';
 
 export const STORAGE_KEY = 'pennywise_transactions';
