@@ -7,9 +7,9 @@
     let totalLimit = $derived($budgets.reduce((sum, b) => sum + b.limit, 0));
     let totalSpent = $derived($budgets.reduce((sum, b) => sum + b.spent, 0));
   
-    const money = new Intl.NumberFormat('en-US', {
+    const money = new Intl.NumberFormat('en-NG', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'NGN',
       maximumFractionDigits: 0
     });
   
@@ -98,7 +98,7 @@
     }
   
     .primary {
-      background: #2563eb;
+      background: #2e7d32;
       color: white;
       padding: 10px 16px;
       border-radius: 8px;
@@ -107,7 +107,7 @@
     }
   
     .primary:hover {
-      background: #1d4ed8;
+      background: #1b5e20;
     }
   
     .summary {
@@ -117,7 +117,7 @@
       margin-bottom: 20px;
       border: 1px solid #e5e5e5;
       border-radius: 10px;
-      background: #fafafa;
+      background: #a5d6a7;
       font-size: 18px;
     }
   
@@ -126,6 +126,7 @@
       margin-bottom: 14px;
       border: 1px solid #e5e5e5;
       border-radius: 10px;
+      background: #c8e6c9;
     }
   
     .top {

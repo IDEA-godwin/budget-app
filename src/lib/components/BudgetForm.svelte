@@ -43,7 +43,7 @@
     </label>
   
     <label>
-      Spending limit ($)
+      Spending limit (&#8358)
       <input type="number" min="1" step="0.01" bind:value={limit} />
     </label>
   
@@ -101,7 +101,7 @@
     }
   
     .primary {
-      background: #2563eb;
+      background: #2e7d32;
       color: white;
       border: none;
       padding: 10px 18px;
@@ -112,7 +112,7 @@
     }
   
     .primary:hover {
-      background: #1d4ed8;
+      background: #1b5e20;
     }
   
     .cancel {
