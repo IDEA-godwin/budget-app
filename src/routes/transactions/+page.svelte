@@ -15,7 +15,7 @@
   let type = $state('all');
   let category = $state('all');
   let min = $state(0);
-  let max = $state(500000);
+  let max = $state('');
   let page = $state(1);
 
   // Load the saved transactions once the page opens in the browser.
